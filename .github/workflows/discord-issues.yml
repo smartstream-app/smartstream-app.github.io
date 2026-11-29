@@ -1,0 +1,70 @@
+name: Discord issue notifications
+
+# Posts new issues, reopened/closed issues and new comments to the SmartStream Discord.
+# Bug reports go to the bug channel, feature requests (label "enhancement") to the feature channel.
+# Secrets (repo settings > Secrets and variables > Actions): DISCORD_WEBHOOK_BUGS, DISCORD_WEBHOOK_FEATURES.
+
+on:
+  issues:
+    types: [opened, reopened, closed]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  notify:
+    # Pull request comments also fire issue_comment; skip those.
+    if: github.event_name == 'issues' || !github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post to Discord
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          NUMBER: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          URL: ${{ github.event.comment.html_url || github.event.issue.html_url }}
+          AUTHOR: ${{ github.event.sender.login }}
+          BODY: ${{ github.event.comment.body || github.event.issue.body }}
+          LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+          HOOK_BUGS: ${{ secrets.DISCORD_WEBHOOK_BUGS }}
+          HOOK_FEATURES: ${{ secrets.DISCORD_WEBHOOK_FEATURES }}
+        run: |
+          # All issue text is untrusted: it is only ever passed through env vars and jq --arg.
+          case ",$LABELS," in
+            *,enhancement,*) HOOK="$HOOK_FEATURES"; KIND="Feature request"; COLOR=3447003 ;;
+            *)               HOOK="$HOOK_BUGS";     KIND="Bug report";      COLOR=15158332 ;;
+          esac
+          if [ -z "$HOOK" ]; then echo "Webhook secret missing, skipping."; exit 0; fi
+
+          if [ "$EVENT" = "issue_comment" ]; then
+            VERB="commented on"
+          else
+            case "$ACTION" in
+              opened)   VERB="opened" ;;
+              reopened) VERB="reopened" ;;
+              closed)   VERB="closed" ;;
+              *)        VERB="$ACTION" ;;
+            esac
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg title "$KIND #$NUMBER: $TITLE" \
+            --arg url "$URL" \
+            --arg author "$AUTHOR" \
+            --arg verb "$VERB" \
+            --arg body "$BODY" \
+            --argjson color "$COLOR" \
+            '{
+              allowed_mentions: {parse: []},
+              embeds: [{
+                title: ($title | .[0:250]),
+                url: $url,
+                description: ($body | .[0:1500]),
+                color: $color,
+                footer: {text: ($author + " " + $verb)}
+              }]
+            }')
+
+          curl -fsS -H "Content-Type: application/json" -d "$PAYLOAD" "$HOOK"
