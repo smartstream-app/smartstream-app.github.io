@@ -247,6 +247,14 @@
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="text-brand font-bold shrink-0">✓</span>
+                                <span data-i18n="vs.smart.item8">Sports Hub: today's matches from your guide and AI lists, found on your own channels, with reminders.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-brand font-bold shrink-0">✓</span>
+                                <span data-i18n="vs.smart.item9">AI Subtitles (Beta): subtitles made from the sound with Gemini, translated into your language.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-brand font-bold shrink-0">✓</span>
                                 <span data-i18n="vs.smart.item7"><strong>Smart Subtitles:</strong> Built-in OpenSubtitles translates other languages into yours and syncs the timing automatically.</span>
                             </li>
                         </ul>
@@ -281,7 +289,7 @@
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-brand text-lg font-bold shrink-0">✓</span>
-                            <span data-i18n-html="sec.switching.li2"><strong>Multi-Stream Channels:</strong> Attach backup streams from different providers directly to your favorite channels.</span>
+                            <span data-i18n-html="sec.switching.li2"><strong>Multi-Stream Channels:</strong> Backup streams from your other providers are linked to your favorite channels automatically — and kept up to date when providers change their lists.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-brand text-lg font-bold shrink-0">✓</span>
@@ -296,6 +304,74 @@
                         <div class="p-4 bg-cardbg/95 border-t border-bordercol flex items-center justify-between text-xs text-gray-400">
                             <span class="font-semibold text-white">Favorite Channels with Multi-Provider Linking</span>
                             <span class="text-brand font-bold">Auto-Handoff Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature: Sports Hub -->
+            <div id="sports-hub" class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-20 scroll-mt-24" data-aos="fade-left">
+                <div class="flex-1 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand/10 border border-brand/30 text-xs font-bold text-brand uppercase tracking-wider" data-i18n="sec.sports.badge">NEW</div>
+                    <h2 class="text-3xl md:text-5xl font-extrabold" data-i18n="sec.sports.title">Sports Hub</h2>
+                    <p class="text-xl text-red-400 font-medium" data-i18n="sec.sports.sub">Every match today — found on your own channels.</p>
+                    <p class="text-lg text-gray-300 leading-relaxed" data-i18n="sec.sports.p">SmartStream reads your TV guide and AI sports lists and shows what is live, what is coming and what you can watch again. Football, ice hockey, handball, tennis, F1, MMA, golf and many more — the same match on several channels becomes one card.</p>
+                    <ul class="space-y-3.5 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand text-lg font-bold shrink-0">✓</span>
+                            <span data-i18n-html="sec.sports.li1"><strong>Live Now &amp; Replay Now:</strong> everything on right now, plus replays up to two weeks old.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand text-lg font-bold shrink-0">✓</span>
+                            <span data-i18n-html="sec.sports.li2"><strong>Match window:</strong> photo, crests, league, venue and local start time — Watch now starts the best stream at once.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand text-lg font-bold shrink-0">✓</span>
+                            <span data-i18n-html="sec.sports.li3"><strong>Reminders:</strong> a pop-up when the match starts takes you straight to the stream.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex-1 relative group w-full" data-aos="fade-right">
+                    <div class="absolute -inset-1 bg-brand rounded-2xl blur-lg opacity-25 group-hover:opacity-45 transition duration-500"></div>
+                    <div class="relative rounded-2xl border border-bordercol bg-cardbg overflow-hidden shadow-2xl">
+                        <img onclick="openPopup(this.src)" src="images/screenshots/70-sports-hub.png" data-i18n-alt="alt.sports" alt="Sports Hub" class="w-full object-cover cursor-pointer hover:opacity-90 transition">
+                        <div class="p-4 bg-cardbg/95 border-t border-bordercol flex items-center justify-between text-xs text-gray-400">
+                            <span class="font-semibold text-white">Sports Hub · Live Now</span>
+                            <span class="text-brand font-bold">Live · Replay · Reminders</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature: Subtitles -->
+            <div id="subtitles" class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20 scroll-mt-24" data-aos="fade-right">
+                <div class="flex-1 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand/10 border border-brand/30 text-xs font-bold text-brand uppercase tracking-wider" data-i18n="sec.subs.badge">AI SUBTITLES</div>
+                    <h2 class="text-3xl md:text-5xl font-extrabold" data-i18n="sec.subs.title">Subtitles in Your Language</h2>
+                    <p class="text-xl text-red-400 font-medium" data-i18n="sec.subs.sub">Translated, synced — or made from the sound.</p>
+                    <p class="text-lg text-gray-300 leading-relaxed" data-i18n="sec.subs.p">No subtitles in your language? SmartStream finds a file on OpenSubtitles in another language, translates it with AI while you watch and lines up the timing automatically. Nothing at all? AI subtitles turn the spoken words into subtitles in your language.</p>
+                    <ul class="space-y-3.5 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand text-lg font-bold shrink-0">✓</span>
+                            <span data-i18n-html="sec.subs.li1"><strong>OpenSubtitles AI translation:</strong> any language into yours — saved, so next time it starts at once.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand text-lg font-bold shrink-0">✓</span>
+                            <span data-i18n-html="sec.subs.li2"><strong>Auto sync:</strong> subtitles that start too early or too late snap into place within about a minute.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand text-lg font-bold shrink-0">✓</span>
+                            <span data-i18n-html="sec.subs.li3"><strong>AI subtitles (Beta):</strong> made from the sound with your own Gemini key — for Live TV, movies and series.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex-1 relative group w-full" data-aos="fade-left">
+                    <div class="absolute -inset-1 bg-brand rounded-2xl blur-lg opacity-25 group-hover:opacity-45 transition duration-500"></div>
+                    <div class="relative rounded-2xl border border-bordercol bg-cardbg overflow-hidden shadow-2xl">
+                        <img onclick="openPopup(this.src)" src="images/screenshots/21-opensubtitles.png" alt="OpenSubtitles" class="w-full object-cover cursor-pointer hover:opacity-90 transition">
+                        <div class="p-4 bg-cardbg/95 border-t border-bordercol flex items-center justify-between text-xs text-gray-400">
+                            <span class="font-semibold text-white">OpenSubtitles · Settings</span>
+                            <span class="text-brand font-bold">AI Translate · Auto Sync</span>
                         </div>
                     </div>
                 </div>
@@ -597,6 +673,7 @@
                     <img onclick="openPopup(this.src)" src="images/screenshots/25-live-tv-epg.png" alt="EPG Guide" class="h-48 md:h-64 rounded-lg border border-bordercol shadow-lg object-cover cursor-pointer hover:border-brand transition">
                     <img onclick="openPopup(this.src)" src="images/screenshots/06-details-movie.png" alt="Movie Details" class="h-48 md:h-64 rounded-lg border border-bordercol shadow-lg object-cover cursor-pointer hover:border-brand transition">
                     <img onclick="openPopup(this.src)" src="images/screenshots/27-live-tv-favorites.png" alt="Multi-Stream Favorites" class="h-48 md:h-64 rounded-lg border border-bordercol shadow-lg object-cover cursor-pointer hover:border-brand transition">
+                    <img onclick="openPopup(this.src)" src="images/screenshots/70-sports-hub.png" alt="Sports Hub" class="h-48 md:h-64 rounded-lg border border-bordercol shadow-lg object-cover cursor-pointer hover:border-brand transition">
                 </div>
                 <div class="flex gap-6" aria-hidden="true">
                     <img onclick="openPopup(this.src)" src="images/product/streaming_dashboard.png" alt="" class="h-48 md:h-64 rounded-lg border border-bordercol shadow-lg object-cover cursor-pointer hover:border-brand transition">
@@ -608,6 +685,7 @@
                     <img onclick="openPopup(this.src)" src="images/screenshots/25-live-tv-epg.png" alt="" class="h-48 md:h-64 rounded-lg border border-bordercol shadow-lg object-cover cursor-pointer hover:border-brand transition">
                     <img onclick="openPopup(this.src)" src="images/screenshots/06-details-movie.png" alt="" class="h-48 md:h-64 rounded-lg border border-bordercol shadow-lg object-cover cursor-pointer hover:border-brand transition">
                     <img onclick="openPopup(this.src)" src="images/screenshots/27-live-tv-favorites.png" alt="" class="h-48 md:h-64 rounded-lg border border-bordercol shadow-lg object-cover cursor-pointer hover:border-brand transition">
+                    <img onclick="openPopup(this.src)" src="images/screenshots/70-sports-hub.png" alt="" class="h-48 md:h-64 rounded-lg border border-bordercol shadow-lg object-cover cursor-pointer hover:border-brand transition">
                 </div>
             </div>
         </div>

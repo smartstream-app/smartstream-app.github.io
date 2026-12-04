@@ -39,7 +39,7 @@
     <ul>
       <li data-i18n="m.du.live1">The left sidebar lists your selected TV folders (per provider).</li>
       <li data-i18n="m.du.live2">Favorite Channels sits at the top once you star channels or move folders under favorites.</li>
-      <li data-i18n="m.du.live3">Search the guide from the side menu to find a programme or channel.</li>
+      <li data-i18n-html="m.du.live3">Search the guide from the side menu to find a programme or channel.</li>
       <li data-i18n="m.du.live4">If your provider supports catch-up, you can start a past programme from the guide.</li>
     </ul>
 
@@ -62,19 +62,34 @@
     <h2 data-i18n="m.du.liveFavH">Backup streams for favorite channels</h2>
     <p data-i18n="m.du.liveMultiP">A favorite is not limited to one provider. You can attach extra backup streams from other providers onto the same Favorite Channel. If one source is busy or drops, another stream is already linked.</p>
     <ul>
-      <li data-i18n-html="m.du.liveMultiLong"><strong>From the long-press menu (hold OK):</strong> hold <strong>OK</strong> on any channel in a normal folder and choose <strong>Use as backup for a favorite</strong> to attach it directly — or hold <strong>OK</strong> on any channel and choose <strong>Find backup streams for favorites</strong>. On a favorite that already has backups, choose <strong>See all streams</strong> to inspect or remove them.</li>
-      <li data-i18n-html="m.du.liveMulti1"><strong>From Settings:</strong> open <strong>Settings → Playback &amp; Live TV → Live TV &amp; EPG → Favorites → Find backup streams for favorites</strong>. You can also run <strong>Scan favorites</strong> (Missing or All) there to test video and audio quality across linked streams.</li>
+      <li data-i18n-html="m.du.liveMultiLong"><strong>From the long-press menu (hold OK):</strong> hold <strong>OK</strong> on any channel in a normal folder and choose <strong>Use as backup for a favorite</strong> to attach it directly. On a favorite that already has backups, choose <strong>See all streams</strong> to inspect or remove them.</li>
+      <li data-i18n-html="m.du.liveMulti1"><strong>Automatically:</strong> when you add a channel to Favorite Channels, SmartStream finds the same channel at all your providers and links it as a backup. Only certain matches count — same name, number and country — so a Danish channel never gets the Norwegian one with the same name. When providers refresh their channel lists, backups that disappeared or became another channel are removed and new ones are added. Renaming a favorite searches again with the new name. The picture and sound quality of linked streams is checked by itself: watching a channel records it, and favorite streams are checked in the background when the app is idle (never while you watch).</li>
       <li data-i18n="m.du.liveMulti2">The player menu (OK in fullscreen) lets you switch streams by hand if several are linked.</li>
     </ul>
     <figure class="figure">
       <img src="../images/screenshots/39-live-tv-long-press-menu.png" data-i18n-alt="m.du.liveLongAlt" alt="Live TV long-press menu" onerror="this.outerHTML='<div class=\'figure placeholder\'>Screenshot needed: 39-live-tv-long-press-menu.png</div>'">
       <figcaption data-i18n="m.du.liveLongCap">Long-press menu (hold OK on a channel) — favorites, backup streams, Change EPG, and Change icon.</figcaption>
     </figure>
-    <figure class="figure">
-      <img src="../images/screenshots/38-live-tv-link-streams.png" data-i18n-alt="m.du.liveLinkAlt" alt="Find backup streams for favorites" onerror="this.outerHTML='<div class=\'figure placeholder\'>Screenshot needed: 38-live-tv-link-streams.png</div>'">
-      <figcaption data-i18n="m.du.liveLinkCap">Find backup streams for favorites — match and attach backup streams from other providers.</figcaption>
-    </figure>
     <p data-i18n-html="m.du.liveMultiNote">Linked backups are what <a href="daily-switching.html">Intelligent stream switching</a> uses when a stream fails.</p>
+
+    <h2 id="sports-hub" data-i18n="m.du.sportsH">Sports Hub</h2>
+    <p data-i18n="m.du.sportsP">Sports Hub sits right below Favorite Channels in the Live TV folder list. It collects today's matches from your own TV guide and from AI sports lists and finds them on your own channels — football, ice hockey, handball, tennis, F1, MMA, golf and many more.</p>
+    <ul>
+      <li data-i18n-html="m.du.sports1"><strong>Live Now</strong> lists every match on right now, and <strong>Replay Now</strong> lists replays up to two weeks old. The same match on several channels is shown as one card.</li>
+      <li data-i18n-html="m.du.sports2"><strong>Choose Sport</strong> only lists sports with something on today, with the number of matches. <strong>All</strong> lists every coming match by start time.</li>
+      <li data-i18n-html="m.du.sports3">Press <strong>OK</strong> on a match to open the match window: photo, team crests or player portraits, league, venue, local start time and a short text. <strong>Watch now</strong> starts the best stream at once; Up/Down in the player steps through the other streams. A finished match can show the result, hidden until you choose <strong>Show result</strong>.</li>
+      <li data-i18n-html="m.du.sports4"><strong>Remind me</strong> sets a reminder. When the match starts a pop-up appears, and <strong>Yes</strong> starts the stream. Reminders are removed by themselves when the match is over; find them under <strong>My Reminders</strong>.</li>
+      <li data-i18n-html="m.du.sports5"><strong>Search</strong> finds a match, fight or show by text or voice. The <strong>Not on my channels</strong> switch also shows matches your channels do not carry, with where they can be watched.</li>
+    </ul>
+    <figure class="figure">
+      <img src="../images/screenshots/70-sports-hub.png" data-i18n-alt="m.du.sportsAlt" alt="Sports Hub" onerror="this.outerHTML='<div class=\'figure placeholder\'>Screenshot needed: 70-sports-hub.png</div>'">
+      <figcaption data-i18n="m.du.sportsCap">Sports Hub — Live Now lists every match on right now, by start time.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="../images/screenshots/71-sports-hub-match.png" data-i18n-alt="m.du.sportsMatchAlt" alt="Sports Hub match window" onerror="this.outerHTML='<div class=\'figure placeholder\'>Screenshot needed: 71-sports-hub-match.png</div>'">
+      <figcaption data-i18n="m.du.sportsMatchCap">Match window — photo, league, start time and Watch now.</figcaption>
+    </figure>
+    <div class="note" data-i18n="m.du.sportsNote">Today's match lists are a Pro feature and use your own Gemini key (Settings → AI). Devices in a household share the work: only one device scans the guide, and the answers are shared over your home network.</div>
 
     <h2 data-i18n="m.du.epgMgrH">EPG Manager (EPG &amp; Program Guide)</h2>
     <p data-i18n-html="m.du.epgMgrP">Open <strong>Settings → Playback &amp; Live TV → Live TV &amp; EPG → EPG &amp; Program Guide</strong> to manage your TV guide sources and channel matching.</p>
