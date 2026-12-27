@@ -94,21 +94,21 @@
     </div>
 
     <h1 data-i18n="priv.h1">Privacy Policy</h1>
-    <p class="date" data-i18n="priv.date">Last Updated: June 2026</p>
+    <p class="date" data-i18n="priv.date">Last Updated: December 2026</p>
 
     <h2 data-i18n="priv.s1.h">1. Data Collection & Control</h2>
     <p data-i18n="priv.s1.p">Our application is designed as a "Bring Your Own Data" (BYOD) utility. We do not host, store, or see your media content.</p>
     <ul>
-        <li data-i18n-html="priv.s1.li1"><strong>User-Provided Keys:</strong> You provide your own Google Gemini API and Google Drive credentials. This data is stored locally on your device and encrypted.</li>
+        <li data-i18n-html="priv.s1.li1"><strong>User-Provided Keys:</strong> You provide your own Google Gemini API key, Google Drive sign-in and IPTV provider login. They are kept in the app's private storage on your devices and, if you turn on Cloud Sync, encrypted in your own Google Drive.</li>
         <li data-i18n-html="priv.s1.li2"><strong>No Third-Party Tracking:</strong> We do not sell your viewing habits to advertisers. Your ratings and watch history stay within your private Google Cloud environment.</li>
     </ul>
 
     <h2 data-i18n="priv.s2.h">2. Crash Logs & Diagnostics</h2>
-    <p data-i18n="priv.s2.p">To improve app stability and functionality, SmartStream collects anonymous crash logs and diagnostic data.</p>
+    <p data-i18n="priv.s2.p">When the app crashes, freezes or cannot restore a cloud backup, it automatically sends a technical report to the developer so the error can be fixed.</p>
     <ul>
-        <li data-i18n-html="priv.s2.li1"><strong>What we collect:</strong> Non-personally identifiable information regarding app crashes, errors, and performance metrics.</li>
+        <li data-i18n-html="priv.s2.li1"><strong>What we collect:</strong> Device model, Android and app version, time, technical error details and lines from the app's log. Web addresses, logins, keys and e-mail addresses are removed before the report is sent.</li>
         <li data-i18n-html="priv.s2.li2"><strong>How it is used:</strong> This data is strictly collected for analytics and app functionality (e.g., identifying and fixing software bugs).</li>
-        <li data-i18n-html="priv.s2.li3"><strong>Secure Transfer:</strong> Crash reports are transmitted securely via HTTPS directly to the developer's private monitoring tools. They are never shared with third-party advertising networks.</li>
+        <li data-i18n-html="priv.s2.li3"><strong>Where it goes:</strong> Reports are sent over HTTPS through our relay at Cloudflare to a private channel at Discord that only the developer can read. They are never sold or used for advertising. You can also send a log yourself from the diagnostics page.</li>
     </ul>
 
     <h2 data-i18n="priv.s3.h">3. Optional QR / Phone-to-TV Setup (Local Network)</h2>
@@ -116,22 +116,24 @@
     <ul>
         <li data-i18n-html="priv.s3.li1"><strong>No relay server:</strong> SmartStream does not route this transfer through our servers. The key is sent device-to-device on your Wi‑Fi (or equivalent LAN).</li>
         <li data-i18n-html="priv.s3.li2"><strong>Time-limited pairing:</strong> Setup uses a short-lived pairing session (for example, a one-time code or token that expires after a limited time). You should only complete setup when you trust the network you are on.</li>
-        <li data-i18n-html="priv.s3.li3"><strong>Local storage only:</strong> After your TV receives the key, it is stored only on that device, encrypted at rest, as described below.</li>
+        <li data-i18n-html="priv.s3.li3"><strong>Storage:</strong> After your TV receives the key, it is kept in the app's private storage on that device and, if Cloud Sync is on, encrypted in your own Google Drive.</li>
     </ul>
 
     <h2 data-i18n="priv.s4.h">4. Encryption and Security</h2>
     <ul>
-        <li data-i18n-html="priv.s4.li1"><strong>In-Transit (external services):</strong> Communication between the app and third-party APIs over the internet (for example TMDB, Google Cloud services, IPTV providers where applicable) uses HTTPS (TLS 1.3).</li>
-        <li data-i18n-html="priv.s4.li2"><strong>In-Transit (local pairing):</strong> Phone-to-TV key transfer happens on your local network and is not encrypted by SmartStream in the same way as HTTPS to the public internet. Use a private, trusted Wi‑Fi network when using QR / phone setup.</li>
-        <li data-i18n-html="priv.s4.li3"><strong>At-Rest:</strong> Your configuration files and PIN-protected folders are encrypted using AES-256 bit encryption.</li>
+        <li data-i18n-html="priv.s4.li1"><strong>In-Transit (internet):</strong> Fixed services such as Google, TMDB and OpenSubtitles are contacted over HTTPS. Your IPTV provider is contacted at the address you enter: if it starts with http://, that connection, including your login, is not encrypted.</li>
+        <li data-i18n-html="priv.s4.li2"><strong>In-Transit (local pairing):</strong> Keys and logins sent from your phone to your TV are encrypted with a one-time key that exists only in the QR code.</li>
+        <li data-i18n-html="priv.s4.li3"><strong>At-Rest:</strong> Cloud Sync backups in your Google Drive are encrypted, and PINs are stored only as salted hashes. On the device, your data is in the app's private storage, which Android protects from other apps.</li>
     </ul>
 
     <h2 data-i18n="priv.s5.h">5. Third-Party Services</h2>
     <p data-i18n="priv.s5.p">By using the AI recommendation and cloud sync features, you interact with:</p>
     <ul>
-        <li data-i18n-html="priv.s5.li1"><strong>Google Gemini API:</strong> To generate metadata and recommendations.</li>
+        <li data-i18n-html="priv.s5.li1"><strong>Google Gemini API:</strong> To create recommendations and answer searches. Titles from your library and your ratings are sent with your own key. The microphone is used only when you start a voice search, and the recording can then be sent to Gemini to be turned into text.</li>
         <li data-i18n-html="priv.s5.li2"><strong>Google Drive:</strong> To store your personal backup and sync files.</li>
         <li data-i18n-html="priv.s5.li3"><strong>TMDB:</strong> To fetch movie and series posters and descriptions.</li>
+        <li data-i18n-html="priv.s5.li4"><strong>OpenSubtitles and other information sources:</strong> To fetch subtitles, trailers, sports data and logos. These services see your IP address and what is looked up.</li>
+        <li data-i18n-html="priv.s5.li5"><strong>SmartStream service (at Cloudflare):</strong> To check for updates and give the app access to TMDB and OpenSubtitles. It receives a hashed device ID, app version, platform and language and, on Google devices, a Play Integrity check.</li>
     </ul>
     <p><em data-i18n="priv.s5.note">Please refer to these providers' respective privacy policies for how they handle data on their end.</em></p>
 
